@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-225400-4931-PrimePowerExponentVariationIsRowIndexMinusOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p_k$ be the $k$th prime, starting with $p_1=2$. For each positive integer $n$, generate the row by the recurrence\n\n$$T(n,1)=n,\\qquad T(n,k)=\\left\\lfloor \\log_{p_k}\\!\\left(p_{k-1}^{\\,T(n,k-1)}\\right)\\right\\rfloor\\quad(k\\ge 2).$$\n\nThe row consists of the terms before the first zero. Write $L_n$ for the number of retained terms and set\n\n$$S_n=\\sum_{k=1}^{L_n-1}\\bigl|T(n,k+1)-T(n,k)\\bigr|.$$\n\nProve that $n-S_n=1$ for every positive integer $n$.",
+          "title": "De Vlieger’s conjecture on the total variation of prime-power exponent rows",
+          "value": "The identity determines the total variation of each finite row from its starting exponent alone."
+        },
+        "zh": {
+          "statement": "设 $p_k$ 为第 $k$ 个素数，其中 $p_1=2$。对每个正整数 $n$，按下式递推生成第 $n$ 行。\n\n$$T(n,1)=n,\\qquad T(n,k)=\\left\\lfloor \\log_{p_k}\\!\\left(p_{k-1}^{\\,T(n,k-1)}\\right)\\right\\rfloor\\quad(k\\ge 2).$$\n\n第 $n$ 行由首次出现零之前的各项组成。记保留的项数为 $L_n$，并令\n\n$$S_n=\\sum_{k=1}^{L_n-1}\\bigl|T(n,k+1)-T(n,k)\\bigr|.$$\n\n证明对每个正整数 $n$，都有 $n-S_n=1$。",
+          "title": "De Vlieger 的素数幂指数行总变差猜想",
+          "value": "这个恒等式表明，只要知道一行的起始指数，就能确定该行的总变差。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michael De Vlieger"
+        ],
+        "locator": "OEIS A347285. COMMENTS, conjecture dated August 27, 2021. The row is defined in NAME and FORMULA.",
+        "path": "README.md",
+        "prior_credit": "Michael De Vlieger proposed the conjecture in OEIS A347285. TrureTuring proves it in Theorem 1.5 of De Vlieger’s descending prime-power exponents.",
+        "revision": "19b8337a6ae6d78bb2a151b2111dce3cd4191c22",
+        "sha256": "a10422c32d806c944330f9f4ac3b18ca5695ec0d1ebc609877ea48e2810b4121"
+      },
+      "state": "preparing",
+      "target_digest": "d7d42efac181168d61cf7d2fffc6a200ab3c97b2bc95073ac3e8163ea8f4fb31"
+    }
+  }
 }
