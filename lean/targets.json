@@ -24,6 +24,30 @@
           "value": "这个恒等式表明，只要知道一行的起始指数，就能确定该行的总变差。"
         }
       },
+      "review": {
+        "boundary_cases": "The first source column is the starting exponent. The sum for a one-term row is empty. The separate convention for row zero lies outside the positive-index domain.",
+        "correspondence": {
+          "conclusion": "The natural total variation is embedded into the integers and subtracted from the integer row index. The required difference equals one.",
+          "correspondence": "Source columns start at one and Lean exponent positions start at zero. Shifting the index by one identifies every retained exponent and every pair of adjacent terms.",
+          "definitions": "The recurrence starts at the row index and takes the floored logarithm of the current prime power in the next prime base. The length stops before the first zero, and adjacent retained entries supply the absolute differences.",
+          "hypotheses": "The sole quantified condition is a strictly positive natural row index. The prime sequence and the exponent recursion are fixed definitions.",
+          "reviewer": "site-review-7T_hn2exrVaYH_UI809iBkLbOg1fSt3ybI5A3tuTCe0",
+          "scope": "The target covers the complete OEIS conjecture as posed by Michael De Vlieger. The matched Trureturing declaration proves it for every positive row index, with separate credit for the proof.",
+          "source_statement": "The dated conjecture in OEIS A347285 COMMENTS asks for the row index minus the sum of the absolute first differences to equal one for every positive row index."
+        },
+        "dependencies": "The frozen proposition uses Mathlib prime enumeration, real logarithms, natural floors, least indices and finite sums. The prior solution uses Bertrand’s postulate and the telescoping sum.",
+        "domains": "The primes, row indices, exponents, lengths and absolute values are natural numbers. The logarithm has real input and the final identity is over the integers.",
+        "evidence": {
+          "audit_sha256": "d484f4b39e5599dcf3f0a826bac148e7abec50c803944102ede2ae07e1296bf6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e7a517f28ee22b6d54913ee5967300528dec45dd3510787250f7133de0798f33"
+        },
+        "nonvacuity": "The source supplies one-term and two-term positive rows. The fixed theorem establishes that positive descent reaches a first zero for every starting index.",
+        "preparer": "site-publication-19b8337a6ae6d78bb2a151b2111dce3cd4191c22",
+        "reviewer": "site-review-7T_hn2exrVaYH_UI809iBkLbOg1fSt3ybI5A3tuTCe0",
+        "source_sha256": "a10422c32d806c944330f9f4ac3b18ca5695ec0d1ebc609877ea48e2810b4121",
+        "target_digest": "d7d42efac181168d61cf7d2fffc6a200ab3c97b2bc95073ac3e8163ea8f4fb31"
+      },
       "source": {
         "authors": [
           "Michael De Vlieger"
@@ -34,7 +58,7 @@
         "revision": "19b8337a6ae6d78bb2a151b2111dce3cd4191c22",
         "sha256": "a10422c32d806c944330f9f4ac3b18ca5695ec0d1ebc609877ea48e2810b4121"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d7d42efac181168d61cf7d2fffc6a200ab3c97b2bc95073ac3e8163ea8f4fb31"
     }
   }
