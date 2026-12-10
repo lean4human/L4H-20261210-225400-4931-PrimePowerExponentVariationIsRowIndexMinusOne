@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_k$ be the $k$th prime, starting with $p_1=2$.",
+      "id": "prime-enumeration",
+      "lean_fragment": "  let prime : ℕ → ℕ := fun k => Nat.nth Nat.Prime (k - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$T(n,1)=n,\\qquad T(n,k)=\\left\\lfloor \\log_{p_k}\\!\\left(p_{k-1}^{\\,T(n,k-1)}\\right)\\right\\rfloor\\quad(k\\ge 2).$$",
+      "id": "exponent-recurrence",
+      "lean_fragment": "  let e : ℕ → ℕ → ℕ := fun n =>\n    Nat.rec (motive := fun _ => ℕ) n (fun j exponent =>\n      ⌊Real.logb (prime (j + 2)) ((prime (j + 1) : ℝ) ^ exponent)⌋₊)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The row consists of the terms before the first zero. Write $L_n$ for the number of retained terms and set",
+      "id": "positive-prefix",
+      "lean_fragment": "  let len : ℕ → ℕ := fun n => if h : ∃ j, e n j = 0 then Nat.find h else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$S_n=\\sum_{k=1}^{L_n-1}\\bigl|T(n,k+1)-T(n,k)\\bigr|.$$",
+      "id": "absolute-first-differences",
+      "lean_fragment": "  let S : ℕ → ℕ := fun n =>\n    ∑ i ∈ Finset.range (len n - 1), ((e n (i + 1) : ℤ) - e n i).natAbs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $n-S_n=1$ for every positive integer $n$.",
+      "id": "integer-identity",
+      "lean_fragment": "  ∀ n : ℕ, 0 < n → (n : ℤ) - S n = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The row index is positive. A one-term row has empty sum $S_n=0$. Evaluate $n-S_n$ in $\\mathbb{Z}$. The OEIS convention for row zero is $T(0,1)=0$.",
+      "id": "boundary-and-domain",
+      "lean_fragment": "  let e : ℕ → ℕ → ℕ := fun n =>\n    Nat.rec (motive := fun _ => ℕ) n (fun j exponent =>\n      ⌊Real.logb (prime (j + 2)) ((prime (j + 1) : ℝ) ^ exponent)⌋₊)\n  let len : ℕ → ℕ := fun n => if h : ∃ j, e n j = 0 then Nat.find h else 0\n  let S : ℕ → ℕ := fun n =>\n    ∑ i ∈ Finset.range (len n - 1), ((e n (i + 1) : ℤ) - e n i).natAbs\n  ∀ n : ℕ, 0 < n → (n : ℤ) - S n = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-19b8337a6ae6d78bb2a151b2111dce3cd4191c22",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement defines the full prime-power recurrence, retains its positive prefix, and asserts that the row index minus the total variation equals one for every positive row index.",
+      "credit": "Michael De Vlieger proposed the conjecture in his comment of August 27, 2021 on OEIS entry A347285. The Trureturing Blueprint records the subsequent proof as Theorem 1.5.",
+      "motivation": "The conjecture asks whether the starting exponent alone determines the total variation of a row generated from successive primes.",
+      "statement": "Let $p_k$ be the $k$th prime, starting with $p_1=2$. For each positive integer $n$, generate the row by the recurrence\n\n$$T(n,1)=n,\\qquad T(n,k)=\\left\\lfloor \\log_{p_k}\\!\\left(p_{k-1}^{\\,T(n,k-1)}\\right)\\right\\rfloor\\quad(k\\ge 2).$$\n\nThe row consists of the terms before the first zero. Write $L_n$ for the number of retained terms and set\n\n$$S_n=\\sum_{k=1}^{L_n-1}\\bigl|T(n,k+1)-T(n,k)\\bigr|.$$\n\nProve that $n-S_n=1$ for every positive integer $n$.",
+      "title": "De Vlieger’s conjecture on the total variation of prime-power exponent rows"
+    },
+    "zh": {
+      "contribution": "形式化命题定义了素数幂指数递推及其正项前缀，并断言每个正整数行号减去该行的总变差都等于一。",
+      "credit": "Michael De Vlieger 于二零二一年八月二十七日在 OEIS 条目 A347285 的评论栏提出猜想。Trureturing 的 Blueprint 将后续证明登记为定理一点五。",
+      "motivation": "这个猜想问的是，在用连续素数生成的指数行中，起始指数是否足以确定该行的总变差。",
+      "statement": "设 $p_k$ 为第 $k$ 个素数，其中 $p_1=2$。对每个正整数 $n$，按下式递推生成第 $n$ 行。\n\n$$T(n,1)=n,\\qquad T(n,k)=\\left\\lfloor \\log_{p_k}\\!\\left(p_{k-1}^{\\,T(n,k-1)}\\right)\\right\\rfloor\\quad(k\\ge 2).$$\n\n第 $n$ 行由首次出现零之前的各项组成。记保留的项数为 $L_n$，并令\n\n$$S_n=\\sum_{k=1}^{L_n-1}\\bigl|T(n,k+1)-T(n,k)\\bigr|.$$\n\n证明对每个正整数 $n$，都有 $n-S_n=1$。",
+      "title": "De Vlieger 的素数幂指数行总变差猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-225400-4931-PrimePowerExponentVariationIsRowIndexMinusOne",
+  "review_scope": {
+    "boundary_cases": "The first source column is the starting exponent. The sum for a one-term row is empty. The separate convention for row zero lies outside the positive-index domain.",
+    "correspondence": {
+      "conclusion": "The natural total variation is embedded into the integers and subtracted from the integer row index. The required difference equals one.",
+      "correspondence": "Source columns start at one and Lean exponent positions start at zero. Shifting the index by one identifies every retained exponent and every pair of adjacent terms.",
+      "definitions": "The recurrence starts at the row index and takes the floored logarithm of the current prime power in the next prime base. The length stops before the first zero, and adjacent retained entries supply the absolute differences.",
+      "hypotheses": "The sole quantified condition is a strictly positive natural row index. The prime sequence and the exponent recursion are fixed definitions.",
+      "reviewer": "site-review-7T_hn2exrVaYH_UI809iBkLbOg1fSt3ybI5A3tuTCe0",
+      "scope": "The target covers the complete OEIS conjecture as posed by Michael De Vlieger. The matched Trureturing declaration proves it for every positive row index, with separate credit for the proof.",
+      "source_statement": "The dated conjecture in OEIS A347285 COMMENTS asks for the row index minus the sum of the absolute first differences to equal one for every positive row index."
+    },
+    "dependencies": "The frozen proposition uses Mathlib prime enumeration, real logarithms, natural floors, least indices and finite sums. The prior solution uses Bertrand’s postulate and the telescoping sum.",
+    "domains": "The primes, row indices, exponents, lengths and absolute values are natural numbers. The logarithm has real input and the final identity is over the integers.",
+    "nonvacuity": "The source supplies one-term and two-term positive rows. The fixed theorem establishes that positive descent reaches a first zero for every starting index.",
+    "preparer": "site-publication-19b8337a6ae6d78bb2a151b2111dce3cd4191c22",
+    "reviewer": "site-review-7T_hn2exrVaYH_UI809iBkLbOg1fSt3ybI5A3tuTCe0",
+    "source_sha256": "a10422c32d806c944330f9f4ac3b18ca5695ec0d1ebc609877ea48e2810b4121",
+    "target_digest": "d7d42efac181168d61cf7d2fffc6a200ab3c97b2bc95073ac3e8163ea8f4fb31"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michael De Vlieger"
+    ],
+    "locator": "OEIS A347285. COMMENTS, conjecture dated August 27, 2021. The row is defined in NAME and FORMULA.",
+    "path": "README.md",
+    "prior_credit": "Michael De Vlieger proposed the conjecture in OEIS A347285. TrureTuring proves it in Theorem 1.5 of De Vlieger’s descending prime-power exponents.",
+    "revision": "19b8337a6ae6d78bb2a151b2111dce3cd4191c22",
+    "sha256": "a10422c32d806c944330f9f4ac3b18ca5695ec0d1ebc609877ea48e2810b4121"
+  },
+  "source_digest": "a10422c32d806c944330f9f4ac3b18ca5695ec0d1ebc609877ea48e2810b4121",
+  "sources": {
+    "README.md": {
+      "sha256": "a10422c32d806c944330f9f4ac3b18ca5695ec0d1ebc609877ea48e2810b4121"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nopen Classical in\ndef wishpool_target_prop : Prop :=\n  let prime : ℕ → ℕ := fun k => Nat.nth Nat.Prime (k - 1)\n  let e : ℕ → ℕ → ℕ := fun n =>\n    Nat.rec (motive := fun _ => ℕ) n (fun j exponent =>\n      ⌊Real.logb (prime (j + 2)) ((prime (j + 1) : ℝ) ^ exponent)⌋₊)\n  let len : ℕ → ℕ := fun n => if h : ∃ j, e n j = 0 then Nat.find h else 0\n  let S : ℕ → ℕ := fun n =>\n    ∑ i ∈ Finset.range (len n - 1), ((e n (i + 1) : ℤ) - e n i).natAbs\n  ∀ n : ℕ, 0 < n → (n : ℤ) - S n = 1\n",
+    "state": "preparing",
+    "target_digest": "d7d42efac181168d61cf7d2fffc6a200ab3c97b2bc95073ac3e8163ea8f4fb31"
+  },
+  "target_id": "proposition"
+}
