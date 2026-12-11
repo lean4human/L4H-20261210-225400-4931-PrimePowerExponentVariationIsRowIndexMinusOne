@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The unsigned subtraction in the enumerator is evaluated on positive column indices wherever the recurrence uses it.",
+      "clause": "prime-enumeration",
+      "conclusion": "The first prime is two, and consecutive recurrence bases are the successive primes in increasing order.",
+      "definitions": "The zero-based natural prime enumerator is evaluated at the column index minus one, so its first value is two.",
+      "dependencies": "The row uses the Mathlib enumeration of natural primes, which supplies every successive prime.",
+      "hypotheses": "The recurrence uses only positive prime indices, at the current column and its successor.",
+      "nonvacuity": "The displayed first column uses prime two and its first step uses prime three, as illustrated by the source rows.",
+      "quantifiers": "The prime position starts at one and ranges over all positive column indices in a generated row.",
+      "scope_and_credit": "This enumerator implements the prime indexing of OEIS A347285 NAME and FORMULA for the whole row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first recursion step the exponent starts at the row index. If the exponent reaches zero the power is one and the next exponent is zero.",
+      "clause": "exponent-recurrence",
+      "conclusion": "At Lean position j the exponent is the entry in source column j plus one, so the base and power use consecutive primes in the required order.",
+      "definitions": "Natural recursion starts at the row index, and the next exponent is the natural floor of the real logarithm of the preceding prime power.",
+      "dependencies": "The recurrence uses natural recursion, natural-number powers of real prime bases, real logarithms and their floors.",
+      "hypotheses": "The logarithm base is the next prime and the positive argument is the current prime raised to its current natural exponent.",
+      "nonvacuity": "All prime bases exceed one and the prime powers are at least one, so the logarithms are defined and nonnegative.",
+      "quantifiers": "For each row index the recursion specifies the first entry and every next entry, with source columns starting at one.",
+      "scope_and_credit": "The initial term and the floor-log rule reproduce the first line of FORMULA and NAME in the original OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a one-term row the least zero position is one, so its retained prefix consists of the starting entry.",
+      "clause": "positive-prefix",
+      "conclusion": "Exactly the strictly positive initial entries are retained. The zero at the least position lies after the row.",
+      "definitions": "The length is the least position whose exponent is zero. The number of earlier positions equals that least index.",
+      "dependencies": "The length uses classical existence testing and Nat.find, and the recurrence supplies the zero by natural-number well-foundedness.",
+      "hypotheses": "The starting exponent is positive for the rows of the conjecture, and a zero occurs after finitely many steps.",
+      "nonvacuity": "Positive natural exponents strictly decrease until zero. The fixed proof establishes the existence required by the least-index branch.",
+      "quantifiers": "Each positive row has its own first zero position, measured in the zero-based exponent sequence.",
+      "scope_and_credit": "The truncation implements the positive-entry condition in NAME and COMMENTS of Michael De Vlieger’s OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A retained prefix of length one gives an empty range and total variation zero.",
+      "clause": "absolute-first-differences",
+      "conclusion": "Lean position i gives source column k equal to i plus one, and the resulting sum is exactly the displayed total variation.",
+      "definitions": "Each summand subtracts the previous exponent from the next in the integers and takes the natural absolute value.",
+      "dependencies": "The definition uses a finite natural index range and integer absolute values. The recurrence and first zero determine all entries used.",
+      "hypotheses": "The range is determined by the retained prefix length. Both entries of every indexed pair lie in that prefix.",
+      "nonvacuity": "OEIS row two has the retained pair two and one and contributes one, illustrating that the single adjacent pair is counted.",
+      "quantifiers": "For a row of a given length, every consecutive pair of retained entries contributes once, up to its last pair.",
+      "scope_and_credit": "This is the sum of absolute first differences explicitly requested in the dated conjecture in COMMENTS.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row one is within scope and has variation zero. The separate OEIS convention for row zero is outside the quantified claim.",
+      "clause": "integer-identity",
+      "conclusion": "The assertion is equality to one in the given subtraction direction, and the fixed upstream theorem proves this positive statement.",
+      "definitions": "The left side subtracts the row’s total variation from its starting exponent, with both operands interpreted as integers.",
+      "dependencies": "The equality uses the previously defined variation and the natural-to-integer coercion on the row index and the sum.",
+      "hypotheses": "Strict positivity of the index is the sole premise. The primes, recurrence, length and variation are fixed by their definitions.",
+      "nonvacuity": "Row one satisfies the premise, and the recurrence and total variation are defined uniformly for every positive natural index.",
+      "quantifiers": "The outer universal quantifier ranges over all natural row indices and restricts the assertion to every strictly positive index.",
+      "scope_and_credit": "The complete universal equality is Michael De Vlieger’s August 27, 2021 conjecture. Trureturing’s Theorem 1.5 proves it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The OEIS zero row is a separately stated convention. The positivity premise excludes it and the length counts the positive prefix.",
+      "clause": "boundary-and-domain",
+      "conclusion": "The sum over no adjacent pairs is zero. The recurrence supplies zero in the initial column at row index zero.",
+      "definitions": "The base equation is the starting index, the finite sum uses consecutive retained entries, and the final subtraction is integral.",
+      "dependencies": "The boundary readings follow from the base case, the least zero index, the empty finite range, and the positivity guard.",
+      "hypotheses": "Positive rows are the proof domain. A one-term row is permitted, with variation defined by the empty sum.",
+      "nonvacuity": "The source gives row one as a single entry, so the empty-sum case occurs among the rows governed by the conjecture.",
+      "quantifiers": "The positivity premise applies to the row index in the equation. The natural recursion also gives a separate value at index zero.",
+      "scope_and_credit": "The source locates the zero-row convention in COMMENTS and EXAMPLE. The original conjecture explicitly quantifies indices above zero.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e7a517f28ee22b6d54913ee5967300528dec45dd3510787250f7133de0798f33",
+  "repository": "lean4human/L4H-20261210-225400-4931-PrimePowerExponentVariationIsRowIndexMinusOne",
+  "reviewer_operation": "site-review-7T_hn2exrVaYH_UI809iBkLbOg1fSt3ybI5A3tuTCe0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The NAME and FORMULA of the original entry specify the descending prime-power row. COMMENTS and EXAMPLE specify retention of positive entries and the convention for row zero. The dated conjecture supplies the absolute first differences, the universal restriction to positive indices and the required difference of one. These obligations are matched by the frozen manuscript and Lean target. The separate assertion about the least first difference is refuted by the source’s third row, whose sole adjacent difference is two.",
+  "source_digest": "a10422c32d806c944330f9f4ac3b18ca5695ec0d1ebc609877ea48e2810b4121",
+  "target_id": "proposition"
+}
